@@ -24,7 +24,8 @@ argument-hint: "on [분] | off | status"
 ## 열린 뒤에도 지키는 것
 
 - 게이트가 열리면 koclo-vm 위의 **조회·로그 확인·DB 인입/수정까지** 확인 절차 없이 수행된다.
-  그러니 **짧게 열고 즉시 닫는다**(기본 30분).
+  창 길이(기본 30분)가 곧 안전장치다. **Claude 는 창 안에서 `off` 를 걸지 않는다** — 후속 질문이
+  서버를 또 쓰면 `/server on` 재요청이 된다(09-28·11-19·12-03 지적). 창은 만료되게 두고, 사용자가 원할 때만 닫는다.
 - **파괴 패턴은 게이트가 열려 있어도 자동 허용되지 않는다** — `rm -rf`, `git push --force`,
   `git reset --hard`, `docker compose down -v`, `docker * prune`, SQL `DROP`/`TRUNCATE`,
   `alembic downgrade` 는 훅이 allow 를 내리지 않고 정상 권한 확인으로 넘긴다.
@@ -40,4 +41,4 @@ argument-hint: "on [분] | off | status"
 - `/server-clear`: `/server-test` 로 반영한 변경분을 매니페스트 경로만 원복.
 - `/server`      : (이 명령) koclo-vm 접속 게이트 여닫기. 파일을 반영하지 않는다.
 
-작업이 끝나면 `/server off` 로 다시 잠그도록 사용자에게 안내한다(NAS 게이트도 함께 잠긴다).
+`off` 는 사용자가 `/server off` 를 실행할 때만 한다(NAS 게이트도 함께 잠긴다). Claude 가 먼저 잠그거나 잠그라고 권하지 않는다.
